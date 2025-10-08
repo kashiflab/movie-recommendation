@@ -12,14 +12,8 @@ def load_data():
     files = os.listdir(path)
     print("📁 Files in dataset:", files)
 
-    # Try different possible filenames
     ratings_path = os.path.join(path, "rating.csv")
-    if not os.path.exists(ratings_path):
-        ratings_path = os.path.join(path, "ratings.csv")  # fallback
-
     movies_path = os.path.join(path, "movie.csv")
-    if not os.path.exists(movies_path):
-        movies_path = os.path.join(path, "movies.csv")  # fallback
 
     # Load CSVs with headers explicitly
     ratings = pd.read_csv(ratings_path, header=0)
